@@ -51,6 +51,6 @@ export async function renderResults(root) {
       <li>Facial movement scores are estimates and are not equivalent to FACS action units.</li>
       <li>Accuracy varies between people. It should not be used to assess individuals, for example in hiring, education, health care or law enforcement.</li>
     </ul>
-    <p class="note">Face tracking by MediaPipe, image features by EmotiEffLib. Trained on CREMA-D (Open Database License). Research demo, not for commercial use.</p>`;
+    <p class="note">Face tracking by MediaPipe, image features by EmotiEffLib. Trained on CREMA-D (Open Database License). The code is available under the MIT licence; the models and sample clips keep their own terms.</p>`;
   root.hidden = false;
 }

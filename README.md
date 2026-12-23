@@ -164,13 +164,16 @@ python ml/evaluate.py          # reports/results.json, which also fills the page
 `data/CREMA-D` is a Git LFS clone of the dataset, of which only `VideoFlash/` and the CSV files are needed. `models/` holds
 the EmotiEffLib ONNX files and MediaPipe's `face_landmarker.task`.
 
-## Credits and licences
+## Licence
+
+The code in this repository is available under the [MIT licence](LICENSE). The licence does not cover the third-party
+software, model weights and video clips listed below, which keep their own terms.
+
+## Credits
 
 - [CREMA-D](https://github.com/CheyneyComputerScience/CREMA-D): Open Database License. The sample clips and the image above
   show CREMA-D actors.
 - [MediaPipe](https://developers.google.com/edge/mediapipe): Apache-2.0
 - [EmotiEffLib](https://github.com/sb-ai-lab/EmotiEffLib): Apache-2.0. Its weights were trained on research datasets such as
-  AffectNet.
+  AffectNet, whose terms may restrict commercial use.
 - [ONNX Runtime](https://onnxruntime.ai): MIT
-
-This is a research demo and is not intended for commercial use.
