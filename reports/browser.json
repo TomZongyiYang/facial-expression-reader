@@ -1,0 +1,55 @@
+{
+ "edge_version": "159.0.4402.72",
+ "parity": {
+  "n_clips": 36,
+  "same_label": 0.9722222222222222,
+  "mean_abs_diff": 0.006872280296469836,
+  "max_abs_diff": 0.06702264664499774,
+  "acc_browser": 0.5,
+  "acc_python": 0.5277777777777778,
+  "max_frame_count_gap": 0
+ },
+ "live": [
+  {
+   "backend": "webgpu",
+   "seconds_to_first_reading": 2.1,
+   "video_fps": 29.927355107302876,
+   "readings_per_s": 15.005574696746754,
+   "track_ms": {
+    "p50": 10.599999994039536,
+    "p95": 12.409999998658892
+   },
+   "model_ms": {
+    "p50": 14.549999997019768,
+    "p95": 17.399999998509884
+   }
+  },
+  {
+   "backend": "wasm",
+   "seconds_to_first_reading": 1.2,
+   "video_fps": 29.911851944688138,
+   "readings_per_s": 9.936340058612553,
+   "track_ms": {
+    "p50": 17.400000005960464,
+    "p95": 19.409999998658893
+   },
+   "model_ms": {
+    "p50": 66.90000000596046,
+    "p95": 70.33999999687076
+   }
+  }
+ ],
+ "blocked_camera_message": "Camera access is blocked. Allow it in the browser's address bar, or play a sample clip.",
+ "camera": {
+  "clip_label": "Actor 4, asked to show happy",
+  "labels_seen": [
+   "Happy"
+  ],
+  "mirrored": true,
+  "stopped": "Camera stopped."
+ },
+ "hosts_contacted": [
+  "localhost:8765"
+ ],
+ "page_errors": []
+}

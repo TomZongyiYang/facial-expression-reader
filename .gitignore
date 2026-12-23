@@ -1,0 +1,7 @@
+.venv/
+.cache/
+.claude/
+data/
+/models/
+__pycache__/
+reports/camera_test.png

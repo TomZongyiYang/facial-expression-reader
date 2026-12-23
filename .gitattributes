@@ -1,0 +1,7 @@
+* text=auto eol=lf
+web/vendor/** -text
+*.wasm binary
+*.onnx binary
+*.task binary
+*.bin binary
+*.mp4 binary

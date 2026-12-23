@@ -1,0 +1,16 @@
+# Python 3.11. Install torch first: pip install torch==2.14.1 torchvision==0.29.1 --index-url https://download.pytorch.org/whl/cu126
+accelerate==1.16.0
+imageio-ffmpeg==0.8.2
+mediapipe==1.5.0
+numpy==2.4.6
+onnx==1.24.0
+onnx2torch==1.5.15
+onnxruntime==1.32.0
+onnxscript==0.7.2
+opencv-python==5.1.0.95
+pandas==3.1.2
+pillow==13.0.0
+playwright==1.66.1
+pytest==9.2.0
+scikit-learn==1.9.1
+transformers==5.27.1

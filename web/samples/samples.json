@@ -1,0 +1,38 @@
+[
+ {
+  "file": "1034_TIE_ANG_XX.mp4",
+  "neutral": "neutral_1034.bin",
+  "label": "Actor 1, asked to show anger",
+  "clip": "1034_TIE_ANG_XX"
+ },
+ {
+  "file": "1046_TSI_DIS_XX.mp4",
+  "neutral": "neutral_1046.bin",
+  "label": "Actor 2, asked to show disgust",
+  "clip": "1046_TSI_DIS_XX"
+ },
+ {
+  "file": "1042_IWW_FEA_XX.mp4",
+  "neutral": "neutral_1042.bin",
+  "label": "Actor 3, asked to show fear",
+  "clip": "1042_IWW_FEA_XX"
+ },
+ {
+  "file": "1032_DFA_HAP_XX.mp4",
+  "neutral": "neutral_1032.bin",
+  "label": "Actor 4, asked to show happy",
+  "clip": "1032_DFA_HAP_XX"
+ },
+ {
+  "file": "1037_IOM_NEU_XX.mp4",
+  "neutral": "neutral_1037.bin",
+  "label": "Actor 5, asked to show neutral",
+  "clip": "1037_IOM_NEU_XX"
+ },
+ {
+  "file": "1024_IOM_SAD_XX.mp4",
+  "neutral": "neutral_1024.bin",
+  "label": "Actor 6, asked to show sad",
+  "clip": "1024_IOM_SAD_XX"
+ }
+]
