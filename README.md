@@ -4,7 +4,7 @@ Reads facial expressions from a webcam in real time, entirely in the browser.
 
 **[Try the demo](https://tomzongyiyang.github.io/facial-expression-reader/)** (the first start downloads about 30 MB)
 
-![The demo reading a sample clip: a face with tracking marks, the share of people who would pick each label, and facial movement bars](docs/demo.webp)
+![The demo reading a video clip: a face with tracking marks, the share of people who would pick each label, and facial movement bars](docs/demo.webp)
 
 - **Private.** Video stays on the device. There is no server, and the page can only contact its own host.
 - **Fast.** 15 readings a second on a laptop GPU, 10 on one CPU thread.
