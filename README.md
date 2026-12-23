@@ -1,13 +1,30 @@
 # Facial expression reader
 
-Reads facial expressions from a webcam in real time, entirely in the browser. It is trained to predict how a group of
-people would label a face, including when they would disagree, and it adapts to a new person from two seconds of their
-neutral face.
+Reads facial expressions from a webcam in real time, entirely in the browser.
 
-**[Try the demo](https://tomzongyiyang.github.io/facial-expression-reader/)**. A first visit downloads about 30 MB.
+**[Try the demo](https://tomzongyiyang.github.io/facial-expression-reader/)** (the first start downloads about 30 MB)
+
+![The demo reading a sample clip: a face with tracking marks, the share of people who would pick each label, and facial movement bars](docs/demo.webp)
+
+- **Private.** Video stays on the device. There is no server, and the page can only contact its own host.
+- **Fast.** 15 readings a second on a laptop GPU, 10 on one CPU thread.
+- **Shows doubt.** It predicts how a group of people would split between six labels, not just one answer.
+- **Adapts to you.** With a short neutral clip of each new person, accuracy rises from 58.5% to 63.3%. One human rater, who
+  did not see the neutral clip, gets 56.6%.
 
 To run it locally: `python serve.py`, then open http://localhost:8765. No packages are needed for that. `web/` is a static
 site, and every push to `main` that changes it is deployed to GitHub Pages.
+
+## What I learned
+
+1. **Knowing the person's neutral face helped more than modelling time.** Calibration added 4.8 points. Two seconds of
+   temporal context added 0.9, which is within the noise.
+2. **The training target decides what the model is good at.** Trained on people's votes, it agrees with people. Trained on
+   what the actors were told to show, it is 9.6 points better at that and 8.3 points worse at matching people.
+3. **A small trained model beat a general one at this task.** Qwen3-VL-4B without training reached 42.2% on a shared subset,
+   against 59.4% here without calibration.
+4. **End-to-end tests in a real browser paid off.** They showed that a library was sending usage reports to a third party,
+   which the page now blocks.
 
 ## How it works
 

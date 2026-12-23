@@ -88,5 +88,13 @@
   1042,
   1046
  ],
- "epochs": 11
+ "epochs": 11,
+ "downloads": {
+  "models/backbone.onnx": 15978839,
+  "models/head.onnx": 872051,
+  "models/face_landmarker.task": 3758596,
+  "vendor/mediapipe/wasm/vision_wasm_internal.wasm": 13793926,
+  "vendor/ort/ort-wasm-simd-threaded.asyncify.wasm": 28747738,
+  "vendor/ort/ort-wasm-simd-threaded.wasm": 14848852
+ }
 }

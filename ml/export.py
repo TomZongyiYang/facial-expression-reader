@@ -28,6 +28,19 @@ ROOT = Path(__file__).resolve().parents[1]
 WEB = ROOT / "web"
 
 
+DOWNLOADS = ["models/backbone.onnx", "models/head.onnx", "models/face_landmarker.task",
+             "vendor/mediapipe/wasm/vision_wasm_internal.wasm",
+             "vendor/ort/ort-wasm-simd-threaded.asyncify.wasm", "vendor/ort/ort-wasm-simd-threaded.wasm"]
+
+
+def write_download_sizes():
+    """The page needs real sizes for its progress figure."""
+    p = WEB / "models" / "config.json"
+    cfg = json.loads(p.read_text())
+    cfg["downloads"] = {f: (WEB / f).stat().st_size for f in DOWNLOADS}
+    p.write_text(json.dumps(cfg, indent=1))
+
+
 def demo_actors(df, seed=7):
     """Three women and three men, drawn at random."""
     demo = pd.read_csv(ROOT / "data" / "CREMA-D" / "VideoDemographics.csv")
@@ -122,6 +135,8 @@ def main():
 
     refs = data.df[data.is_ref.cpu().numpy() & data.df.actor.isin(held)]
     (ROOT / "data" / "held_out_refs.json").write_text(json.dumps({str(a): c for a, c in zip(refs.actor, refs["clip"])}))
+
+    write_download_sizes()
 
     # Samples: one clip per expression, each from a different held-out actor. Picked at
     # random, not by whether the model gets them right.

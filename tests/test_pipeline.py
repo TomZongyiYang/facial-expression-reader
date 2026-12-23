@@ -91,5 +91,6 @@ def test_shipped_config_matches_training_code():
     size, mean, std, dim = F.BACKBONES[c["backbone"]]
     assert (c["input_size"], tuple(c["mean"]), tuple(c["std"]), c["feat_dim"]) == (size, mean, std, dim)
     assert c["sample_fps"] == F.SAMPLE_FPS and c["window"] == CausalHead(4).receptive_field
+    assert all((ROOT / "web" / f).stat().st_size == n for f, n in c["downloads"].items())
     clips = json.loads((ROOT / "web" / "samples" / "samples.json").read_text())
     assert all(int(s["clip"][:4]) in c["held_out_actors"] for s in clips)

@@ -4,11 +4,37 @@ import { SAMPLE_FPS, cropBox, blendVector } from "./face.js";
 
 const url = (p) => new URL(p, import.meta.url).href;
 
+/**
+ * Fetch the large files into the browser cache while reporting progress. The libraries
+ * then load them from there. Sizes come from config.json, because a compressed response
+ * does not reveal how many bytes will arrive.
+ */
+async function download(sizes, useGpu, onProgress) {
+  const files = Object.entries(sizes).filter(([f]) => !f.includes("/ort/") || f.includes("asyncify") === useGpu);
+  const total = files.reduce((n, [, size]) => n + size, 0);
+  let done = 0;
+  await Promise.all(files.map(async ([file]) => {
+    const res = await fetch(url("../" + file));
+    if (!res.ok) throw new Error(`could not download ${file} (HTTP ${res.status})`);
+    const reader = res.body.getReader();
+    for (;;) {
+      const { done: end, value } = await reader.read();
+      if (end) break;
+      done += value.length;
+      onProgress(Math.min(99, Math.round((done / total) * 100)));
+    }
+  }));
+}
+
 export class Pipeline {
   /** `prefer`: "wasm" forces the CPU backend; anything else tries WebGPU first. */
   static async create({ prefer, onProgress = () => {} } = {}) {
     const p = new Pipeline();
-    onProgress("Loading the expression model");
+    const { downloads } = await (await fetch(url("../models/config.json"))).json();
+    const useGpu = prefer !== "wasm" && Boolean(await navigator.gpu?.requestAdapter().catch(() => null));
+    onProgress("Downloading the models, 0%");
+    await download(downloads, useGpu, (p) => onProgress(`Downloading the models, ${p}%`));
+    onProgress("Starting the expression model");
     p.worker = new Worker(url("./worker.js"), { type: "module" });
     p.pending = new Map();
     const ready = new Promise((resolve, reject) => {
@@ -26,12 +52,12 @@ export class Pipeline {
       };
       p.worker.onerror = (e) => reject(new Error(e.message || "The model worker failed to start"));
     });
-    p.worker.postMessage({ type: "init", prefer });
+    p.worker.postMessage({ type: "init", prefer: useGpu ? prefer : "wasm" });
     const { backend, config } = await ready;
     p.backend = backend;
     p.config = config;
 
-    onProgress("Loading the face tracker");
+    onProgress("Starting the face tracker");
     const fileset = {
       wasmLoaderPath: url("../vendor/mediapipe/wasm/vision_wasm_internal.js"),
       wasmBinaryPath: url("../vendor/mediapipe/wasm/vision_wasm_internal.wasm"),
